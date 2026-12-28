@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GG X BOT OFFICAL-PRO | Server Login</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root { --bg:#03050a; --card:rgba(12,17,29,0.88); --border:rgba(255,255,255,0.1); --fire:#ff4500; --gold:#ffb300; --cyan:#00f2fe; --red:#ff2a55; --dim:#94a3b8; }
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Plus Jakarta Sans',sans-serif; }
+    body { background:var(--bg); background-image:radial-gradient(circle at 20% 20%,rgba(255,69,0,0.18),transparent 40%),radial-gradient(circle at 80% 80%,rgba(0,242,254,0.14),transparent 40%); color:#fff; min-height:100vh; }
+    
+    /* Login Gate */
+    #authGate { min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:20px; }
+    .srv-badge { padding:5px 14px; border-radius:50px; background:rgba(0,242,254,0.1); border:1px solid rgba(0,242,254,0.3); color:var(--cyan); font-size:0.75rem; font-weight:700; letter-spacing:1.2px; margin-bottom:10px; }
+    .srv-title { font-family:'Orbitron',sans-serif; font-size:clamp(1.6rem,4vw,2.3rem); font-weight:900; background:linear-gradient(90deg,#fff,var(--gold),var(--fire)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-align:center; }
+    .srv-sub { color:var(--dim); font-size:0.9rem; margin:6px 0 22px; text-align:center; }
+    .card { width:100%; max-width:410px; background:var(--card); backdrop-filter:blur(20px); border:1px solid rgba(255,179,0,0.28); border-radius:22px; padding:30px 26px; box-shadow:0 20px 50px rgba(0,0,0,0.85); }
+    .card h2 { font-family:'Orbitron',sans-serif; font-size:1.3rem; margin-bottom:4px; }
+    .desc { color:var(--dim); font-size:0.83rem; margin-bottom:20px; }
+    .field { margin-bottom:15px; }
+    .field label { display:block; font-size:0.8rem; color:#cbd5e1; margin-bottom:6px; font-weight:600; }
+    .field input { width:100%; padding:12px 14px; background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:11px; color:#fff; font-size:0.95rem; outline:none; }
+    .field input:focus { border-color:var(--cyan); }
+    .row { display:flex; justify-content:space-between; font-size:0.8rem; color:var(--dim); margin-bottom:18px; }
+    .btn { width:100%; padding:13px; border:none; border-radius:11px; background:linear-gradient(135deg,var(--fire),#ff1e00); color:#fff; font-family:'Orbitron',sans-serif; font-weight:700; font-size:0.88rem; cursor:pointer; box-shadow:0 5px 20px rgba(255,69,0,0.45); transition:0.2s; }
+    .btn:hover { transform:translateY(-2px); box-shadow:0 8px 25px rgba(255,69,0,0.7); }
+    .btn-minus { background:linear-gradient(135deg,#d90429,#8d0801); box-shadow:0 5px 20px rgba(217,4,41,0.4); }
+    .btn-minus:hover { box-shadow:0 8px 25px rgba(217,4,41,0.7); }
+    .tg-link { display:block; text-align:center; margin-top:16px; padding:10px; border-radius:10px; background:rgba(0,242,254,0.08); border:1px solid rgba(0,242,254,0.25); color:var(--cyan); text-decoration:none; font-size:0.82rem; font-weight:700; }
+    .toggle-txt { text-align:center; margin-top:16px; font-size:0.84rem; color:var(--dim); }
+    .toggle-txt span { color:var(--gold); font-weight:700; cursor:pointer; text-decoration:underline; }
+
+    /* Dashboard */
+    #mainDash { display:none; }
+    nav { display:flex; justify-content:space-between; align-items:center; padding:15px 6%; background:rgba(3,5,10,0.92); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:99; }
+    .brand { font-family:'Orbitron',sans-serif; font-size:1.1rem; font-weight:900; background:linear-gradient(90deg,#fff,var(--gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .nav-pills { display:flex; align-items:center; gap:8px; }
+    .pill { padding:6px 12px; border-radius:9px; font-size:0.8rem; font-weight:700; background:rgba(0,242,254,0.1); border:1px solid rgba(0,242,254,0.3); color:var(--cyan); }
+    .logout-btn { padding:7px 12px; border-radius:9px; border:1px solid var(--border); background:rgba(255,255,255,0.06); color:#fff; font-size:0.8rem; cursor:pointer; }
+    .hero { text-align:center; padding:45px 6% 25px; }
+    .hero h1 { font-family:'Orbitron',sans-serif; font-size:clamp(1.7rem,4vw,2.6rem); margin-bottom:8px; }
+    .hero p { color:var(--dim); font-size:0.92rem; }
+    #adminBox { display:none; max-width:1100px; margin:0 auto 30px; padding:0 6%; }
+    .admin-inner { background:linear-gradient(135deg,rgba(255,179,0,0.14),rgba(255,69,0,0.08)); border:1px solid rgba(255,179,0,0.45); border-radius:18px; padding:22px; }
+    .admin-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-top:12px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(235px,1fr)); gap:18px; max-width:1100px; margin:15px auto 60px; padding:0 6%; }
+    .plan { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:24px 20px; position:relative; display:flex; flex-direction:column; justify-content:space-between; }
+    .plan.hot { border:1.5px solid var(--fire); }
+    .badge { position:absolute; top:-10px; right:16px; background:linear-gradient(90deg,var(--fire),var(--gold)); color:#000; font-size:0.68rem; font-weight:800; padding:3px 10px; border-radius:20px; }
+    .p-title { font-family:'Orbitron',sans-serif; font-size:1.15rem; font-weight:800; margin-bottom:6px; }
+    .p-price { font-family:'Orbitron',sans-serif; font-size:2rem; font-weight:900; color:var(--cyan); margin-bottom:14px; }
+    .p-price span { font-family:'Plus Jakarta Sans',sans-serif; font-size:0.82rem; color:var(--dim); font-weight:500; }
+    .p-list { list-style:none; margin-bottom:20px; }
+    .p-list li { padding:7px 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:0.85rem; color:#cbd5e1; }
+    .modal { position:fixed; inset:0; background:rgba(0,0,0,0.85); backdrop-filter:blur(8px); display:none; justify-content:center; align-items:center; z-index:999; padding:20px; }
+    .modal-box { background:#0b101d; border:1px solid rgba(255,255,255,0.15); border-radius:20px; width:100%; max-width:390px; padding:26px; position:relative; }
+    .close { position:absolute; top:12px; right:16px; background:none; border:none; color:var(--dim); font-size:1.5rem; cursor:pointer; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. LOGIN & REGISTER GATE -->
+  <div id="authGate">
+    <div class="srv-badge">● GG-X-SERVER ONLINE • V4.2</div>
+    <div class="srv-title">GG X BOT OFFICAL-PRO</div>
+    <div class="srv-sub">Welcome to <strong>GG-X-SERVER</strong></div>
+
+    <div class="card">
+      <div id="loginView">
+        <h2>Login to Panel</h2>
+        <p class="desc">Enter credentials to access your bot dashboard</p>
+        <div class="field"><label>Username</label><input type="text" id="lUser" placeholder="Enter username" /></div>
+        <div class="field"><label>Password</label><input type="password" id="lPass" placeholder="••••••••" /></div>
+        <div class="row">
+          <label><input type="checkbox" checked /> Stay logged in?</label>
+          <a href="https://t.me" target="_blank" style="color:var(--cyan);text-decoration:none;">Forgot?</a>
+        </div>
+        <button class="btn" onclick="doLogin()">Log in</button>
+        <a href="https://t.me" target="_blank" class="tg-link">OWNER CONNECT :- TEAM X BOT☠ (Telegram) ↗</a>
+        <div class="toggle-txt">Don't have an account yet? <span onclick="switchForm('reg')">Register here</span></div>
+      </div>
+
+      <div id="regView" style="display:none;">
+        <h2>Create Account</h2>
+        <p class="desc">Register on GG-X-SERVER to deploy Glory Bots</p>
+        <div class="field"><label>Choose Username</label><input type="text" id="rUser" placeholder="e.g. HarshFF" /></div>
+        <div class="field"><label>Create Password</label><input type="password" id="rPass" placeholder="Create password" /></div>
+        <button class="btn" onclick="doRegister()">Register & Enter Panel</button>
+        <a href="https://t.me" target="_blank" class="tg-link">OWNER CONNECT :- TEAM X BOT☠ (Telegram) ↗</a>
+        <div class="toggle-txt">Already have an account? <span onclick="switchForm('log')">Login here</span></div>
+      </div>
+    </div>
+    <p style="margin-top:24px;font-size:0.8rem;color:var(--dim);">© 2026 - <strong>GG X BOT OFFICAL-PRO</strong> • All Rights Reserved</p>
+  </div>
+
+  <!-- 2. MAIN DASHBOARD -->
+  <div id="mainDash">
+    <nav>
+      <div class="brand">GG X BOT OFFICAL-PRO</div>
+      <div class="nav-pills">
+        <div class="pill" id="wPill">Wallet: ₹0</div>
+        <div class="pill" id="uPill" style="color:var(--gold);border-color:rgba(255,179,0,0.35);">👤 User</div>
+        <button class="logout-btn" onclick="doLogout()">Logout</button>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <h1>Welcome to <span style="color:var(--gold);">GG-X-SERVER</span></h1>
+      <p>Select your Free Fire Guild Glory bot package below and activate instantly on Telegram.</p>
+    </div>
+
+    <!-- ADMIN PANEL WITH PLUS (+) AND MINUS (-) CREDITS -->
+    <div id="adminBox">
+      <div class="admin-inner">
+        <h3 style="font-family:'Orbitron',sans-serif;color:var(--gold);">👑 ADMIN CONTROL PANEL (HARSHyt)</h3>
+        <p style="font-size:0.83rem;color:var(--dim);margin-top:4px;">Add (+) or Deduct (-) user wallet credits & check balances.</p>
+        <div class="admin-row">
+          <input type="text" id="cUser" placeholder="Target Username" style="padding:11px;border-radius:9px;border:1px solid var(--border);background:rgba(0,0,0,0.45);color:#fff;" />
+          <input type="number" id="cAmt" placeholder="Credits (₹)" style="padding:11px;border-radius:9px;border:1px solid var(--border);background:rgba(0,0,0,0.45);color:#fff;" />
+          <button class="btn" onclick="updateCredits('add')">+ Add Credits ⚡</button>
+          <button class="btn btn-minus" onclick="updateCredits('minus')">- Minus Credits 🔻</button>
+        </div>
+        <p id="aMsg" style="color:var(--cyan);font-size:0.83rem;margin-top:10px;font-weight:600;"></p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="plan">
+        <div>
+          <div class="p-title">4 Glory Bots</div>
+          <div class="p-price">₹20 <span>/ credit</span></div>
+          <ul class="p-list">
+            <li>⚡ 4 Active Glory Bots</li>
+            <li>⚡ Fast Guild Glory Push</li>
+            <li>⚡ Anti-Ban Safe Protocol</li>
+            <li>⚡ Instant Telegram Support</li>
+          </ul>
+        </div>
+        <button class="btn" onclick="openBuy('4 Glory Bots', 20)">Buy Now (₹20)</button>
+      </div>
+
+      <div class="plan hot">
+        <div class="badge">POPULAR</div>
+        <div>
+          <div class="p-title">8 Glory Bots</div>
+          <div class="p-price">₹40 <span>/ credit</span></div>
+          <ul class="p-list">
+            <li>⚡ 8 High-Speed Glory Bots</li>
+            <li>⚡ 2X Faster Glory Gain</li>
+            <li>⚡ Priority Server Slot</li>
+            <li>⚡ 24/7 Telegram Support</li>
+          </ul>
+        </div>
+        <button class="btn" onclick="openBuy('8 Glory Bots', 40)">Buy Now (₹40)</button>
+      </div>
+
+      <div class="plan">
+        <div>
+          <div class="p-title">12 Glory Bots</div>
+          <div class="p-price">₹55 <span>/ credit</span></div>
+          <ul class="p-list">
+            <li>⚡ 12 Turbo Glory Bots</li>
+            <li>⚡ Heavy Guild Level Push</li>
+            <li>⚡ Zero Downtime Guarantee</li>
+            <li>⚡ VIP Telegram Assistance</li>
+          </ul>
+        </div>
+        <button class="btn" onclick="openBuy('12 Glory Bots', 55)">Buy Now (₹55)</button>
+      </div>
+
+      <div class="plan hot">
+        <div class="badge" style="background:var(--cyan);">MAX POWER</div>
+        <div>
+          <div class="p-title">20 Glory Bots</div>
+          <div class="p-price">₹85 <span>/ credit</span></div>
+          <ul class="p-list">
+            <li>⚡ 20 Max-Speed Glory Bots</li>
+            <li>⚡ Regional Top Push Ready</li>
+            <li>⚡ Dedicated Node Allocation</li>
+            <li>⚡ Direct Owner Priority</li>
+          </ul>
+        </div>
+        <button class="btn" onclick="openBuy('20 Glory Bots', 85)">Buy Now (₹85)</button>
+      </div>
+    </div>
+
+    <footer style="text-align:center;padding:24px;border-top:1px solid var(--border);color:var(--dim);font-size:0.82rem;">
+      © 2026 - <strong>GG X BOT OFFICAL-PRO</strong> • <a href="https://t.me/+4VQfC49M_qU1ZDg1" target="_blank" style="color:var(--cyan);text-decoration:none;font-weight:700;">OWNER CONNECT :- TEAM X BOT☠</a>
+    </footer>
+  </div>
+
+  <!-- 3. ORDER MODAL -->
+  <div class="modal" id="buyModal">
+    <div class="modal-box">
+      <button class="close" onclick="closeBuy()">×</button>
+      <h3 id="mTitle" style="font-family:'Orbitron',sans-serif;margin-bottom:4px;">Plan</h3>
+      <p id="mRate" style="color:var(--cyan);font-size:0.88rem;margin-bottom:16px;">Price: ₹20 / credit</p>
+      <div class="field">
+        <label>Free Fire Guild ID *</label>
+        <input type="text" id="gId" placeholder="Enter Guild ID (e.g. 3048291045)" />
+      </div>
+      <button class="btn" onclick="sendOrder()">Confirm & Open Telegram 🚀</button>
+    </div>
+  </div>
+
+  <script>
+    const TG = "https://t.me/TeamXmode0001";
+    let user = "", selPlan = "", selPrice = 0;
+
+    function getWallets() {
+      return JSON.parse(localStorage.getItem("gg_wallets") || '{"HARSHyt": 9999}');
+    }
+    function saveWallets(data) {
+      localStorage.setItem("gg_wallets", JSON.stringify(data));
+    }
+
+    function switchForm(t) {
+      document.getElementById("loginView").style.display = t === "log" ? "block" : "none";
+      document.getElementById("regView").style.display = t === "reg" ? "block" : "none";
+    }
+
+    function doLogin() {
+      const u = document.getElementById("lUser").value.trim();
+      const p = document.getElementById("lPass").value.trim();
+      if (!u || !p) return alert("Enter Username and Password!");
+      if (u === "HARSHyt") {
+        if (p !== "HARSH7878") return alert("❌ Wrong Admin Password!");
+        document.getElementById("adminBox").style.display = "block";
+      } else {
+        document.getElementById("adminBox").style.display = "none";
+      }
+      openDash(u);
+    }
+
+    function doRegister() {
+      const u = document.getElementById("rUser").value.trim();
+      const p = document.getElementById("rPass").value.trim();
+      if (!u || !p) return alert("Fill all fields to register!");
+      document.getElementById("adminBox").style.display = "none";
+      openDash(u);
+    }
+
+    function openDash(u) {
+      user = u;
+      let wallets = getWallets();
+      if (wallets[u] === undefined) {
+        wallets[u] = (u === "HARSHyt") ? 9999 : 0;
+        saveWallets(wallets);
+      }
+      document.getElementById("uPill").innerText = "👤 " + u;
+      document.getElementById("wPill").innerText = "Wallet: ₹" + wallets[u];
+      document.getElementById("authGate").style.display = "none";
+      document.getElementById("mainDash").style.display = "block";
+    }
+
+    function doLogout() {
+      document.getElementById("mainDash").style.display = "none";
+      document.getElementById("authGate").style.display = "flex";
+      document.getElementById("lPass").value = "";
+    }
+
+    function updateCredits(action) {
+      const target = document.getElementById("cUser").value.trim();
+      const amt = parseInt(document.getElementById("cAmt").value);
+      const msgBox = document.getElementById("aMsg");
+
+      if (!target || isNaN(amt) || amt <= 0) {
+        return alert("Enter valid username & positive credit amount!");
+      }
+
+      let wallets = getWallets();
+      let currentBal = wallets[target] || 0;
+
+      if (action === "add") {
+        wallets[target] = currentBal + amt;
+        msgBox.style.color = "#00f2fe";
+        msgBox.innerText = `✅ Added +₹${amt} credits to ${target} | New Balance: ₹${wallets[target]}`;
+      } else if (action === "minus") {
+        if (currentBal < amt) {
+          return alert(`❌ Cannot deduct ₹${amt}! ${target} only has ₹${currentBal}.`);
+        }
+        wallets[target] = currentBal - amt;
+        msgBox.style.color = "#ff4d6d";
+        msgBox.innerText = `🔻 Deducted -₹${amt} credits from ${target} | New Balance: ₹${wallets[target]}`;
+      }
+
+      saveWallets(wallets);
+      if (target === user) {
+        document.getElementById("wPill").innerText = "Wallet: ₹" + wallets[target];
+      }
+    }
+
+    function openBuy(plan, price) {
+      selPlan = plan;
+      selPrice = price;
+      document.getElementById("mTitle").innerText = plan;
+      document.getElementById("mRate").innerText = `Amount: ₹${price} / credit`;
+      document.getElementById("buyModal").style.display = "flex";
+    }
+
+    function closeBuy() {
+      document.getElementById("buyModal").style.display = "none";
+    }
+
+    function sendOrder() {
+      const gid = document.getElementById("gId").value.trim();
+      if (!gid) return alert("Please enter your Guild ID!");
+      const msg = `🔥 ORDER - GG X BOT OFFICAL-PRO 🔥\n• User: ${user}\n• Plan: ${selPlan} (₹${selPrice}/credit)\n• Guild ID: ${gid}`;
+      if (navigator.clipboard) navigator.clipboard.writeText(msg);
+      alert("✅ Order copied! Paste it in our Telegram group (TEAM X BOT☠) to activate.");
+      window.open(TG, "_blank");
+      closeBuy();
+    }
+  </script>
+</body>
+</html>
