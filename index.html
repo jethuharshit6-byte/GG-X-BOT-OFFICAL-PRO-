@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GG X BOT OFFICAL-PRO | Ultra-Premium Glory Panel</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #04060b;
+      --bg-card: rgba(13, 18, 30, 0.78);
+      --border-glass: rgba(255, 255, 255, 0.08);
+      --neon-orange: #ff4d00;
+      --neon-gold: #ffae00;
+      --neon-cyan: #00f0ff;
+      --text-primary: #ffffff;
+      --text-secondary: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      background-image: 
+        radial-gradient(circle at 10% 15%, rgba(255, 77, 0, 0.16), transparent 38%),
+        radial-gradient(circle at 90% 85%, rgba(0, 240, 255, 0.12), transparent 38%),
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Top Live Bar */
+    .live-banner {
+      background: linear-gradient(90deg, rgba(255, 77, 0, 0.2), rgba(255, 174, 0, 0.2));
+      border-bottom: 1px solid rgba(255, 174, 0, 0.3);
+      padding: 9px 5%;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: #ffd180;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 6%;
+      background: rgba(4, 6, 11, 0.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-glass);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--neon-orange), var(--neon-gold));
+      display: grid;
+      place-items: center;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      color: #000;
+      box-shadow: 0 0 20px rgba(255, 77, 0, 0.5);
+    }
+
+    .brand-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffffff, #ffae00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wallet-pill {
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      color: var(--neon-cyan);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s ease;
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-glass);
+      color: #fff;
+    }
+
+    .btn-glass:hover {
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+    }
+
+    .btn-admin {
+      background: rgba(255, 174, 0, 0.12);
+      border: 1px solid rgba(255, 174, 0, 0.4);
+      color: var(--neon-gold);
+    }
+
+    .btn-admin:hover {
+      background: rgba(255, 174, 0, 0.25);
+    }
+
+    .btn-fire {
+      background: linear-gradient(135deg, var(--neon-orange), #ff1e00);
+      color: #fff;
+      box-shadow: 0 4px 22px rgba(255, 77, 0, 0.45);
+    }
+
+    .btn-fire:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(255, 77, 0, 0.7);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 70px 6% 45px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--neon-cyan);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--neon-orange), var(--neon-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 16px;
+      max-width: 1100px;
+      margin: 20px auto 65px;
+      padding: 0 6%;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+
+    .stat-box h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.55rem;
+      color: var(--neon-gold);
+      margin-bottom: 4px;
+    }
+
+    .stat-box span {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* Plans */
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 0 6%;
+    }
+
+    .section-header h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+    }
+
+    .plans-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 22px;
+      max-width: 1160px;
+      margin: 0 auto 80px;
+      padding: 0 6%;
+    }
+
+    .plan-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      padding: 28px 24px;
+      position: relative;
+      backdrop-filter: blur(16px);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--neon-orange);
+      box-shadow: 0 15px 40px rgba(255, 77, 0, 0.22);
+    }
+
+    .plan-card.featured {
+      border: 1.5px solid var(--neon-gold);
+      background: linear-gradient(180deg, rgba(255, 174, 0, 0.12) 0%, rgba(13, 18, 30, 0.92) 100%);
+    }
+
+    .ribbon {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: linear-gradient(90deg, var(--neon-orange), var(--neon-gold));
+      color: #000;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .bot-count {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .price-tag {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--neon-cyan);
+      margin-bottom: 18px;
+    }
+
+    .price-tag small {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .features {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .features li {
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .features li::before {
+      content: "⚡";
+    }
+
+    /* Modals */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(10px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .modal {
+      background: #0b101d;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 420px;
+      padding: 30px;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal h3 {
+      font-family: 'Orbitron', sans-serif;
+      margin-bottom: 6px;
+      font-size: 1.25rem;
+    }
+
+    .modal p {
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      margin-bottom: 18px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--neon-cyan);
+    }
+
+    .admin-stats {
+      background: rgba(255, 174, 0, 0.08);
+      border: 1px solid rgba(255, 174, 0, 0.25);
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-glass);
+      padding: 32px 6%;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--neon-cyan);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    @media (max-width: 650px) {
+      .brand-name { font-size: 0.95rem; }
+      .btn { padding: 8px 12px; font-size: 0.78rem; }
+      .wallet-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="live-banner">
+    ⚡ SERVER STATUS: ONLINE • 24/7 HIGH-SPEED GLORY BOTS ACTIVE • INSTANT TELEGRAM ACTIVATION
+  </div>
+
+  <nav>
+    <div class="brand">
+      <div class="brand-icon">GG</div>
+      <div class="brand-name">GG X BOT OFFICAL-PRO</div>
+    </div>
+    <div class="nav-right">
+      <div id="walletBadge" class="wallet-pill">Wallet: ₹0</div>
+      <button id="userBtn" class="btn btn-glass" onclick="openModal('loginModal')">Login</button>
+      <button class="btn btn-admin" onclick="openModal('adminLoginModal')">Admin</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-tag">🔥 #1 Official Free Fire Glory Automation</div>
+    <h1>Dominate The Leaderboard With <span>GG X BOT</span></h1>
+    <p>Ultra-fast 24/7 TCP Glory Bots at unbeatable credit rates. Select your bot pack below, enter your Guild ID, and activate instantly via our official Telegram group.</p>
+    <div class="hero-btns">
+      <a href="#plans" class="btn btn-fire" style="text-decoration:none;">Select Bot Plan ⚡</a>
+      <a href="https://t.me/+4VQfC49M_qU1ZDg1" target="_blank" class="btn btn-glass" style="text-decoration:none;">Join Official Telegram ↗</a>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat-box"><h3>2,450+</h3><span>Guilds Boosted</span></div>
+    <div class="stat-box"><h3>₹20</h3><span>Starting Price</span></div>
+    <div class="stat-box"><h3>99.9%</h3><span>Bot Uptime</span></div>
+    <div class="stat-box"><h3>Instant</h3><span>Telegram Delivery</span></div>
+  </div>
+
+  <div id="plans" class="section-header">
+    <h2>Choose Your Glory Bot Pack</h2>
+    <p>Affordable credit rates • Instant activation • 24/7 support on Telegram</p>
+  </div>
+
+  <div class="plans-container">
+    <div class="plan-card">
+      <div>
+        <div class="bot-count">4 Glory Bots</div>
+        <div class="price-tag">₹20 <small>/ credit</small></div>
+        <ul class="features">
+          <li>4 Active Glory Bots</li>
+          <li>Fast Guild Glory Push</li>
+          <li>Anti-Ban Safe Protocol</li>
+          <li>Instant Telegram Support</li>
+        </ul>
+      </div>
+      <button class="btn btn-fire" style="width:100%;" onclick="openOrder('4 Glory Bots', 20)">Buy Now (₹20)</button>
+    </div>
+
+    <div class="plan-card featured">
+      <div class="ribbon">Best Value</div>
+      <div>
+        <div class="bot-count">8 Glory Bots</div>
+        <div class="price-tag">₹40 <small>/ credit</small></div>
+        <ul class="features">
+          <li>8 High-Speed Glory Bots</li>
+          <li>2X Faster Glory Gain</li>
+          <li>Priority Server Slot</li>
+          <li>24/7 Telegram Support</li>
+        </ul>
+      </div>
+      <button class="btn btn-fire" style="width:100%;" onclick="openOrder('8 Glory Bots', 40)">Buy Now (₹40)</button>
+    </div>
+
+    <div class="plan-card">
+      <div>
+        <div class="bot-count">12 Glory Bots</div>
+        <div class="price-tag">₹55 <small>/ credit</small></div>
+        <ul class="features">
+          <li>12 Turbo Glory Bots</li>
+          <li>Heavy Guild Level Push</li>
+          <li>Zero Downtime Guarantee</li>
+          <li>VIP Telegram Assistance</li>
+        </ul>
+      </div>
+      <button class="btn btn-fire" style="width:100%;" onclick="openOrder('12 Glory Bots', 55)">Buy Now (₹55)</button>
+    </div>
+
+    <div class="plan-card featured">
+      <div class="ribbon">Max Power</div>
+      <div>
+        <div class="bot-count">20 Glory Bots</div>
+        <div class="price-tag">₹85 <small>/ credit</small></div>
+        <ul class="features">
+          <li>20 Max-Speed Glory Bots</li>
+          <li>Regional Top Push Ready</li>
+          <li>Dedicated Node Allocation</li>
+          <li>Direct Owner Priority</li>
+        </ul>
+      </div>
+      <button class="btn btn-fire" style="width:100%;" onclick="openOrder('20 Glory Bots', 85)">Buy Now (₹85)</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 <strong>GG X BOT OFFICAL-PRO</strong> • All Rights Reserved</p>
+    <p style="margin-top:8px;">Official Group: <a href="https://t.me" target="_blank">TEAM X BOT☠ (Join Telegram)</a></p>
+  </footer>
+
+  <!-- Order Modal -->
+  <div id="orderModal" class="overlay">
+    <div class="modal">
+      <button class="close-modal" onclick="closeAllModals()">×</button>
+      <h3 id="orderTitle">Order Bot Pack</h3>
+      <p id="orderSubtitle">Amount: ₹20 / credit</p>
+      <div class="field">
+        <label>Enter Your Free Fire Guild ID *</label>
+        <input type="text" id="guildId" placeholder="e.g. 3048291045" />
+      </div>
+      <div class="field">
+        <label>Your Name / Telegram Username</label>
+        <input type="text" id="buyerName" placeholder="e.g. @HarshGamer" />
+      </div>
+      <button class="btn btn-fire" style="width:100%; margin-top:6px;" onclick="confirmTelegramOrder()">
+        Copy Order & Open Telegram 🚀
+      </button>
+    </div>
+  </div>
+
+  <!-- Member Login Modal -->
+  <div id="loginModal" class="overlay">
+    <div class="modal">
+      <button class="close-modal" onclick="closeAllModals()">×</button>
+      <h3>Member Login</h3>
+      <p>Login to view your wallet balance and active bots.</p>
+      <div class="field">
+        <label>Username</label>
+        <input type="text" id="memberUser" placeholder="Enter username" />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="memberPass" placeholder="••••••••" />
+      </div>
+      <button class="btn btn-fire" style="width:100%;" onclick="loginMember()">Login to Panel</button>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="adminLoginModal" class="overlay">
+    <div class="modal">
+      <button class="close-modal" onclick="closeAllModals()">×</button>
+      <h3 style="color: var(--neon-gold);">Admin Control Login</h3>
+      <p>Restricted access for GG X BOT OFFICAL-PRO staff only.</p>
+      <div class="field">
+        <label>Admin Username</label>
+        <input type="text" id="adminUser" placeholder="Enter Admin ID" />
+      </div>
+      <div class="field">
+        <label>Admin Password</label>
+        <input type="password" id="adminPass" placeholder="Enter Password" />
+      </div>
+      <button class="btn btn-admin" style="width:100%; font-weight:800;" onclick="verifyAdmin()">Access Admin Dashboard</button>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div id="adminDashModal" class="overlay">
+    <div class="modal">
+      <button class="close-modal" onclick="closeAllModals()">×</button>
+      <h3 style="color: var(--neon-gold);">👑 Welcome, HARSHyt</h3>
+      <p>Admin Control Panel • Credit & Bot Manager</p>
+      <div class="admin-stats">
+        <div><strong>Panel Status:</strong> Active & Connected</div>
+        <div style="margin-top:4px;"><strong>Rates:</strong> 4B=₹20 | 8B=₹40 | 12B=₹55 | 20B=₹85</div>
+      </div>
+      <div class="field">
+        <label>Transfer Credits to User (Username)</label>
+        <input type="text" id="targetUser" placeholder="e.g. Player01" />
+      </div>
+      <div class="field">
+        <label>Amount (₹ Credits)</label>
+        <input type="number" id="creditAmount" placeholder="e.g. 85" />
+      </div>
+      <button class="btn btn-fire" style="width:100%;" onclick="transferCredits()">Add / Transfer Credits ⚡</button>
+      <p id="adminLog" style="margin-top:12px; color:#00f0ff; font-size:0.82rem; text-align:center;"></p>
+    </div>
+  </div>
+
+  <script>
+    const TELEGRAM_GROUP_LINK = "https://t.me";
+    let selectedPlan = "";
+    let selectedPrice = 0;
+    let userBalance = 0;
+
+    function openModal(id) {
+      closeAllModals();
+      document.getElementById(id).style.display = "flex";
+    }
+
+    function closeAllModals() {
+      document.querySelectorAll(".overlay").forEach(el => el.style.display = "none");
+    }
+
+    function openOrder(plan, price) {
+      selectedPlan = plan;
+      selectedPrice = price;
+      document.getElementById("orderTitle").innerText = plan;
+      document.getElementById("orderSubtitle").innerText = `Price: ₹${price} / credit • Instant Activation`;
+      openModal("orderModal");
+    }
+
+    function confirmTelegramOrder() {
+      const guildId = document.getElementById("guildId").value.trim();
+      const buyerName = document.getElementById("buyerName").value.trim() || "Member";
+
+      if (!guildId) {
+        alert("Please enter your Free Fire Guild ID!");
+        return;
+      }
+
+      const orderText = `🔥 NEW ORDER - GG X BOT OFFICAL-PRO 🔥\n` +
+                        `• Plan: ${selectedPlan}\n` +
+                        `• Price: ₹${selectedPrice}/credit\n` +
+                        `• Guild ID: ${guildId}\n` +
+                        `• User: ${buyerName}`;
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(orderText);
+      }
+
+      alert("✅ Order details copied! Paste it in our Telegram group to activate your bots.");
+      window.open(TELEGRAM_GROUP_LINK, "_blank");
+      closeAllModals();
+    }
+
+    function loginMember() {
+      const u = document.getElementById("memberUser").value.trim();
+      if (!u) {
+        alert("Please enter a username!");
+        return;
+      }
+      document.getElementById("userBtn").innerText = "👤 " + u;
+      document.getElementById("walletBadge").innerText = "Wallet: ₹" + userBalance;
+      closeAllModals();
+    }
+
+    function verifyAdmin() {
+      const u = document.getElementById("adminUser").value.trim();
+      const p = document.getElementById("adminPass").value.trim();
+
+      if (u === "HARSHyt" && p === "HARSH7878") {
+        openModal("adminDashModal");
+      } else {
+        alert("❌ Invalid Admin Username or Password!");
+      }
+    }
+
+    function transferCredits() {
+      const target = document.getElementById("targetUser").value.trim();
+      const amt = parseInt(document.getElementById("creditAmount").value);
+
+      if (!target || isNaN(amt) || amt <= 0) {
+        alert("Enter valid username and credit amount!");
+        return;
+      }
+
+      userBalance += amt;
+      document.getElementById("walletBadge").innerText = "Wallet: ₹" + userBalance;
+      document.getElementById("adminLog").innerText = `✅ Successfully sent ₹${amt} credits to ${target}!`;
+    }
+  </script>
+</body>
+</html>
